@@ -13,7 +13,9 @@
     "node": ">=22"
   },
   "scripts": {
+    "predev": "node scripts/setup-openaxis.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/setup-openaxis.mjs",
     "build": "tsc --noEmit && vite build && node scripts/build-embeds.mjs",
     "build:engine": "node scripts/build-engine.mjs",
     "preview": "vite preview",
@@ -76,6 +78,7 @@
     "e2e:reverse-save": "node plugins/reverse/scripts/e2e-reverse-save.mjs"
   },
   "dependencies": {
+    "@openaxis/sdk": "1.1.0",
     "fflate": "^0.8.3",
     "manifold-3d": "3.2.1",
     "meshoptimizer": "1.2.0",

@@ -5,6 +5,11 @@ bar and the imprint is the entry it belongs to; the `.scanruler` projects it
 saves carry the same number as `appVersion`. How a release is cut is in
 `docs/development.md` under "Releases".
 
+## Unreleased
+
+- **Rotatrix preview**. Navigate parallel and perspective views with OpenAxis
+  SDK 1.1.0. Use OpenAxis Diagnostics in the view bar to check the connection.
+
 ## 0.15.14 — 2026-12-30
 
 - **Faster Build solid on freeform parts** (2026-12-30).

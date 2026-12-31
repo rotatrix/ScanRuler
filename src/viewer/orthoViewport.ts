@@ -25,6 +25,10 @@ import {
   watchSpaceMouse,
 } from './spaceMouse'
 import type { ViewTheme } from './viewThemes'
+import { NavigationMarkers } from './navigationMarkers'
+import { readNavigationCamera, writeNavigationCamera } from './navigationCamera'
+import { navigationChanged, registerNavigationHost } from './navigationViews'
+import type { NavigationCamera, NavigationHost, NavigationBounds, Triple } from './navigationHost'
 
 /** Breathing room around a framed part. One value for every viewport: the
  *  split picker used to frame at 1.1 while the main view sat at 1.08, which
@@ -126,6 +130,10 @@ export const viewAcross = (extent: { halfW: number; halfH: number }, aspect: num
 }
 
 export interface OrthoViewportOptions {
+  planar?: boolean
+  suspended?(): boolean
+  documentRevision?(): number
+  selection?(): { mesh: THREE.Mesh; vertices(): Uint32Array; graphVertex(index: number): number } | undefined
   /** Stage and lights — see viewThemes. One scheme across every viewport: two
    *  halves of a split view lit differently would read as two instruments. */
   theme: ViewTheme
@@ -189,6 +197,9 @@ export function perspectiveFrom(ortho: THREE.OrthographicCamera, target: THREE.V
 }
 
 export class OrthoViewport {
+  private readonly navigationMarkers: NavigationMarkers
+  readonly navigationHost: NavigationHost
+  private unregisterNavigation: () => void
   readonly renderer: THREE.WebGLRenderer
   readonly labelRenderer: CSS2DRenderer
   readonly scene = new THREE.Scene()
@@ -225,6 +236,7 @@ export class OrthoViewport {
   set paused(paused: boolean) {
     if (paused === this.isPaused) return
     this.isPaused = paused
+    navigationChanged()
     if (paused) releaseSpaceMouse(this)
     else this.wake()
   }
@@ -293,12 +305,24 @@ export class OrthoViewport {
     this.needsRender = true
     this.wake()
     for (const fn of this.invalidateWatchers) fn()
+    navigationChanged()
   }
 
   /** Run frames again, if the loop had gone to sleep. A paused viewport
    *  stays asleep: it draws nothing, and showing it wakes it. */
   wake = (): void => {
     if (!this.isPaused) this.loop?.wake()
+  }
+
+  writeNavigation(pose: NavigationCamera, pivot?: Triple): boolean {
+    const requested = this.opts.planar ? { ...pose, quaternion: this.camera.quaternion.toArray() } : pose
+    const ok = writeNavigationCamera(this.camera, this.controls.target, requested, pivot, this.view)
+    if (!ok) return false
+    this.flight = null
+    this.nav.updateClipPlanes()
+    this.controls.update()
+    this.invalidate()
+    return true
   }
 
   constructor(private container: HTMLDivElement, private opts: OrthoViewportOptions) {
@@ -445,6 +469,106 @@ export class OrthoViewport {
     // mid-constructor here, and its tick hooks reach for modules it has not
     // built yet. The first frame is one rAF away either way.
     this.wake()
+    this.navigationMarkers = new NavigationMarkers(this.scene)
+    this.navigationHost = this.createNavigationHost()
+    this.unregisterNavigation = registerNavigationHost(this.navigationHost)
+  }
+
+  private createNavigationHost(): NavigationHost {
+    let alive = true
+    let key = ''
+    let token = {}
+    const boundsOf = (object: THREE.Object3D): NavigationBounds | undefined => {
+      object.updateWorldMatrix(true, true)
+      const box = new THREE.Box3().setFromObject(object)
+      return box.isEmpty() ? undefined : { min: box.min.toArray(), max: box.max.toArray() }
+    }
+    const selectedBounds = (): NavigationBounds | undefined => {
+      const selection = this.opts.selection?.()
+      if (!selection) return undefined
+      const vertices = selection.vertices()
+      const positions = selection.mesh.geometry.getAttribute('position')
+      selection.mesh.updateWorldMatrix(true, false)
+      const box = new THREE.Box3()
+      const point = new THREE.Vector3()
+      for (const vertex of vertices) box.expandByPoint(point.fromBufferAttribute(positions, vertex).applyMatrix4(selection.mesh.matrixWorld))
+      return box.isEmpty() ? undefined : { min: box.min.toArray(), max: box.max.toArray() }
+    }
+    const eligible = () => alive && !this.paused && !this.opts.suspended?.() && this.container.clientWidth > 0 && this.container.clientHeight > 0
+    return {
+      eligible,
+      viewspace: this.opts.planar ? '2d' : '3d',
+      canvas: this.renderer.domElement,
+      container: this.container,
+      context: () => {
+        if (!eligible()) return undefined
+        const targets = this.opts.navTargets()
+        // Unsupported/empty scenes cannot accidentally navigate a hidden document.
+        if (!targets.length) return undefined
+        const next = this.projection + String(this.opts.documentRevision?.() ?? 0) + targets.map(target => {
+          target.updateWorldMatrix(true, true)
+          const geometry = (target as THREE.Mesh).geometry
+          const position = geometry?.getAttribute('position')
+          const version = position && ('version' in position ? position.version : position.data.version)
+          return `${target.uuid}:${geometry?.uuid}:${version}:${geometry?.index?.version}:${target.matrixWorld.elements.join(',')}`
+        }).join('|') + `:${this.container.clientWidth}:${this.container.clientHeight}`
+        if (next !== key) { key = next; token = {} }
+        return token
+      },
+      readCamera: () => readNavigationCamera(this.view),
+      writeCamera: (pose, point) => eligible() && this.writeNavigation(pose, point),
+      bounds: selected => {
+        if (selected) return selectedBounds()
+        const box = new THREE.Box3()
+        for (const target of this.opts.navTargets()) {
+          const bounds = boundsOf(target)
+          if (bounds) box.union(new THREE.Box3(new THREE.Vector3(...bounds.min), new THREE.Vector3(...bounds.max)))
+        }
+        return box.isEmpty() ? undefined : { min: box.min.toArray(), max: box.max.toArray() }
+      },
+      hasSelection: () => !!this.opts.selection?.(),
+      pick: (x, y, selected) => {
+        const rc = new THREE.Raycaster()
+        this.nav.setPickRay(rc, x, y)
+        const selection = selected ? this.opts.selection?.() : undefined
+        if (selected && !selection) return undefined
+        const targets = selection ? [selection.mesh] : this.opts.navTargets()
+        const marked = selection && new Set(selection.vertices())
+        for (const hit of rc.intersectObjects(targets, true)) {
+          if (marked && selection) {
+            const index = selection.mesh.geometry.getIndex()
+            if (!index || hit.faceIndex == null) continue
+            // A selected triangle has all three vertices in the marked region.
+            if (![0, 1, 2].every(i => marked.has(selection.graphVertex(index.getX(hit.faceIndex! * 3 + i))))) continue
+          }
+          // Stop at the registered geometry. The rest of the scene includes
+          // unrelated models, measurements and transient graphics.
+          const path: NavigationBounds[] = []
+          const region = selected ? selectedBounds() : undefined
+          if (region) path.push(region)
+          for (let node: THREE.Object3D | null = hit.object; node; node = node.parent) {
+            const box = boundsOf(node)
+            if (box) path.push(box)
+            if (targets.includes(node)) break
+          }
+          return { point: hit.point.toArray(), bounds: path[0], path }
+        }
+        return undefined
+      },
+      project: point => {
+        const view = this.view
+        return new THREE.Vector4(...point, 1).applyMatrix4(view.matrixWorldInverse).applyMatrix4(view.projectionMatrix).toArray()
+      },
+      showMarkers: markers => {
+        if (!alive) return
+        this.navigationMarkers.set(markers)
+        this.invalidate()
+      },
+      dispose: () => {
+        alive = false
+        this.navigationMarkers.set([])
+      },
+    }
   }
 
   /** One frame drawn now, out of the browser's turn — while the tab is
@@ -477,6 +601,7 @@ export class OrthoViewport {
     this.renderer.setViewport(0, 0, w, h)
     const view = this.view
     setWirePixelRatio(this.renderer.getPixelRatio())
+    this.navigationMarkers.draw(view, h, this.renderer.getPixelRatio())
     this.renderer.render(this.scene, view)
     this.opts.onAfterRender?.(w, h)
     this.labelRenderer.render(this.scene, view)
@@ -544,6 +669,7 @@ export class OrthoViewport {
   setProjection(projection: Projection): void {
     if (projection === this.projection) return
     this.projection = projection
+    this.navigationMarkers.set([])
     this.invalidate()
   }
 
@@ -1000,6 +1126,7 @@ export class OrthoViewport {
     const cw = this.container.clientWidth
     const ch = this.container.clientHeight
     this.isShown = cw > 0 && ch > 0
+    navigationChanged()
     // A viewport kept alive behind `hidden` reports 0 × 0, and resizing to that
     // would reallocate both buffers for a size nobody sees; it keeps the last
     // one, and the real size arrives with the first resize after it is shown.
@@ -1017,6 +1144,8 @@ export class OrthoViewport {
   }
 
   dispose(): void {
+    this.unregisterNavigation()
+    this.navigationHost.dispose()
     this.loop.stop()
     releaseSpaceMouse(this)
     this.resizeObserver.disconnect()

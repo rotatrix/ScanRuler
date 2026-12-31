@@ -10,6 +10,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { BufferGeometry } from 'three'
+import { attachOpenAxis } from './integrations/openaxis/runtime'
 import { useProjectHistory } from './app/useProjectHistory'
 import { clearHistory, historyAction } from './state/historyStore'
 import { MeshWorkerClient } from './core/workerClient'
@@ -62,7 +63,7 @@ import { ImprintModal } from './ui/Imprint'
 import { SettingsModal } from './ui/SettingsModal'
 import { UnitsModal } from './ui/UnitsModal'
 import { SupportAsk, SupportCard } from './ui/SupportCard'
-import { ViewBar } from './ui/ViewBar'
+import { OpenAxisDiagnosticsToggle, ViewBar } from './ui/ViewBar'
 import { DeviationPanel } from './ui/DeviationPanel'
 import { ThicknessPanel } from './ui/ThicknessPanel'
 import { FlatPanel } from './ui/FlatPanel'
@@ -136,6 +137,7 @@ export default function App() {
 
 function Workbench() {
   const t = useT()
+  useEffect(attachOpenAxis, [])
   const clientRef = useRef<MeshWorkerClient | null>(null)
   if (!clientRef.current) clientRef.current = new MeshWorkerClient()
   const sceneRef = useRef<SceneManager | null>(null)
@@ -2012,6 +2014,7 @@ function Workbench() {
               the bar's switches to act on. */}
           <div className="stagecorner">
             {!picking && !only && <SupportCard />}
+            {(picking || onFlat) && <div className="viewbar"><div className="viewrow"><OpenAxisDiagnosticsToggle /></div></div>}
             {!picking && !onFlat && <ViewBar partKeys={active?.partKeys} sideKeys={active?.viewKeys} scanKey={active?.scanKey} hideModelKeys={active?.hideModelKeys} viewDirection={() => sceneRef.current?.viewDirection() ?? [0, 0, -1]} stageCentre={() => sceneRef.current?.stageCentre() ?? [0, 0, 0]} />}
           </div>
           {/* With no card on the stage any more, the step that is still

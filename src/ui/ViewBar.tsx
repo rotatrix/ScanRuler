@@ -11,7 +11,8 @@
 // is set once and left — the colour mode, the mouse controls — is in
 // Settings instead.
 
-import type { ReactNode } from 'react'
+import { useSyncExternalStore, type ReactNode } from 'react'
+import { diagnosticsSnapshot, subscribeDiagnostics, toggleDiagnostics } from '../integrations/openaxis/runtime'
 import type { Vec3 } from '../core/types'
 import type { PluginRuntime } from '../plugins/api'
 import { mapHeld, useDeviation } from '../state/deviationStore'
@@ -23,6 +24,18 @@ import { useT } from '../i18n/react'
 import { Icon } from './icons'
 import { anyChanged, PartKey, PartOption, type ViewSwitch } from './PartKey'
 import { SectionViewKeys } from './SectionViewKeys'
+
+export function OpenAxisDiagnosticsToggle() {
+  const t = useT()
+  const diagnostics = useSyncExternalStore(subscribeDiagnostics, diagnosticsSnapshot)
+  return (
+    <div className="keys">
+      <button type="button" className={diagnostics ? 'on' : undefined} aria-pressed={diagnostics} onClick={toggleDiagnostics}>
+        {t('shell.openaxis.diagnostics')}
+      </button>
+    </div>
+  )
+}
 
 export function ViewBar({
   partKeys,
@@ -144,6 +157,7 @@ export function ViewBar({
     <div className="viewbar" data-test="view-bar">
       {!hideModelKeys && sectionOn && <SectionViewKeys viewDirection={viewDirection} />}
       <div className="viewrow">
+        <OpenAxisDiagnosticsToggle />
         {/* What is on the stage. Not with the sheet alone on it. */}
         {!hideModelKeys && (
           <div className="keys" data-test="part-keys">

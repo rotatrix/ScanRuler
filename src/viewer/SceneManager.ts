@@ -11,6 +11,7 @@
 import * as THREE from 'three'
 import type { LinkedView } from './cameraLink'
 import { OrthoViewport, STANDARD_VIEWS, viewAcross, type Projection, type StandardView } from './orthoViewport'
+import type { NavigationHost } from './navigationHost'
 import { AxisGizmo, type GizmoAxis } from './axisGizmo'
 import { DatumStage } from './datumStage'
 import { RegionColors } from './regionColors'
@@ -571,6 +572,10 @@ export class SceneManager {
         for (const layer of this.layers) targets.push(...(layer.navTargets?.() ?? []))
         return targets
       },
+      suspended: () => !!this.sheetFollow,
+      selection: () => this.mesh?.visible && this.regions.paintCount ? {
+        mesh: this.mesh, vertices: () => this.paintedVertices(), graphVertex: this.graphVertex,
+      } : undefined,
       onPointerDown: (e) => this.handlePointerDown(e),
       // A pan or a pinch beginning under a live brush stroke: the stroke keeps
       // what it took and ends there, rather than being dragged across the part
@@ -3781,6 +3786,10 @@ export class SceneManager {
   }
 
   // ---- the plugins' layers -----------------------------------------------------
+
+  navigationHost(): NavigationHost {
+    return this.viewport.navigationHost
+  }
 
   /** Add a plugin's layer — see sceneLayers.ts. The returned function takes
    *  it away again, disposing it. */

@@ -7,6 +7,7 @@ export default {
   // ---- Die obere Leiste -------------------------------------------------------
   /** Unter dem Namen, in Großbuchstaben. */
   'shell.brand.caption': 'CNC Kitchen · 3D-Scan-Analyse',
+  'shell.openaxis.diagnostics': 'OpenAxis-Diagnose',
   'shell.source.title': 'Quellcode (AGPL-3.0-only) auf GitHub',
   'shell.source.title.core': 'Quellcode des Open-Source-Kerns (AGPL-3.0-only) auf GitHub',
 

@@ -4,7 +4,7 @@
 // Imprint (Impressum) + privacy policy — German legal requirement
 // (§ 5 DDG / Art. 13 DSGVO). Opened from the status strip.
 
-import { Fragment, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { plugins } from '../plugins/registry'
 import { useStore } from '../state/store'
 import { APP_VERSION } from '../version'
@@ -12,10 +12,8 @@ import { useModal } from './modalFocus'
 import { useT } from '../i18n/react'
 import { focus, keepsOnDevice } from '../app/focus'
 
-/** Who answers for the site, as the law wants it written: the same in every language. */
-const ADDRESS = ['CNC Kitchen', 'Stefan Hermann', 'Bahnhofstr. 2', '88145 Hergatz'] // i18n-ok: a name and an address
-const MAIL = 'contact@cnckitchen.com'
-const ODR = 'ec.europa.eu/consumers/odr'
+const sdkSource = 'https://github.com/rotatrix/openaxis/tree/ts/v1.1.0'
+const noticesBase = import.meta.env.BASE_URL + 'licenses/openaxis/'
 
 export function ImprintModal() {
   const open = useStore((s) => s.imprintOpen)
@@ -97,32 +95,14 @@ export function ImprintModal() {
           {t('imprint.version', { version: APP_VERSION })}
         </p>
 
-        <h3>{t('imprint.imprint')}</h3>
-        <p>
-          {ADDRESS.map((line) => (
-            <Fragment key={line}>
-              {line}
-              <br />
-            </Fragment>
-          ))}
-          {t('imprint.country')}
-        </p>
-        <p>
-          {t.rich('imprint.email', undefined, { mail: <a href="mailto:contact@cnckitchen.com">{MAIL}</a> })}
-          <br />
-          {t.rich('imprint.phone', undefined, { phone: <a href="tel:+491752011824">+49 175 2011824</a> })}
-          <br />
-          <span className="dim">{t('imprint.phone.note')}</span>
-        </p>
-        <p>
-          {t.rich('imprint.odr', undefined, {
-            odr: (
-              <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">
-                {ODR}
-              </a>
-            ),
-          })}
-        </p>
+        <p>{t.rich('imprint.preview', undefined, {
+          source: c => <a href="https://github.com/rotatrix/ScanRuler/tree/rotatrix-preview">{c}</a>,
+        })}</p>
+        <p>{t.rich('imprint.sdk', undefined, {
+          source: c => <a href={sdkSource}>{c}</a>,
+          license: c => <a href={noticesBase + 'LICENSE'}>{c}</a>,
+          notices: c => <a href={noticesBase + 'LEGAL.md'}>{c}</a>,
+        })}</p>
 
         {notices.length > 0 && (
           <>
@@ -134,12 +114,11 @@ export function ImprintModal() {
         )}
 
         <h3>{t('imprint.privacy')}</h3>
-        <p>{t('imprint.responsible')}</p>
         <ul>
           <li>
             {t.rich('imprint.hosting', undefined, {
               policy: (c) => (
-                <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">
+                <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">
                   {c}
                 </a>
               ),

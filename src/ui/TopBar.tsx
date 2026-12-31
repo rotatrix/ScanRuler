@@ -27,15 +27,11 @@ import { APP_VERSION } from '../version'
 import type { RecoveryStatus } from '../app/useRecovery'
 import { focus } from '../app/focus'
 
-const GITHUB_URL = 'https://github.com/CNCKitchen/scanruler'
+const GITHUB_URL = 'https://github.com/rotatrix/ScanRuler/tree/rotatrix-preview'
 
 /** In a project key's label, the part that folds away when the bar runs out
  *  of room: `New<p> Project</p>`. */
 const folds: Tags = { p: (c) => <span className="ptxt">{c}</span> }
-
-/** What the GitHub key links to: the whole app, or — with plugins in use,
- *  which are not published there — the app without them. */
-const sourceTitle = (): Message => msg(plugins().length > 0 ? 'shell.source.title.core' : 'shell.source.title')
 
 const CORE_TABS: { id: Workspace; icon: IconName; label: Message; title: Message }[] = [
   { id: 'elements', icon: 'wsMeasure', label: msg('shell.tab.elements'), title: msg('shell.tab.elements.title') },
@@ -53,7 +49,7 @@ const workspaceTabs = () => [
 ]
 
 /** The page's own title, while no project is named. */
-const APP_TITLE = 'ScanRuler by CNC Kitchen' // i18n-ok: the product's name
+const APP_TITLE = 'Rotatrix for ScanRuler' // i18n-ok: the product's name
 
 /** The project's name, typed in place — what Save Project saves it under,
  *  every export is named on and the browser tab reads. Unnamed, those go by
@@ -68,7 +64,7 @@ function ProjectName() {
   const [typed, setTyped] = useState<string | null>(null)
   const dropped = useRef(false)
   useEffect(() => {
-    document.title = name ? `${name} — ScanRuler` : APP_TITLE
+    document.title = name ? `${name} — ${APP_TITLE}` : APP_TITLE
   }, [name])
   const shown = typed ?? name ?? ''
   const fallback = projectStem(null, fileName, imageName)
@@ -281,14 +277,13 @@ export function TopBar({
 
   return (
     <header className="top" ref={barRef}>
-      <img className="brandmark" src={`${import.meta.env.BASE_URL}scanruler-mark.svg`} alt="" />
       {/* The version rides in the caption, and in the tooltip for the narrow
           layouts that drop the caption: a bug report needs the number, and
           the imprint carries it too. */}
       {/* i18n-ok: the product's name and its version */}
-      <div className="brand" title={`ScanRuler v${APP_VERSION}`}>
+      <div className="brand" title={`${APP_TITLE} v${APP_VERSION}`}>
         {/* i18n-ok: the product's name */}
-        <b>ScanRuler</b>
+        <b>{APP_TITLE}</b>
         <span>
           {t('shell.brand.caption')} ·{' '}
           <i className="ver" data-test="app-version">
@@ -392,8 +387,8 @@ export function TopBar({
         href={GITHUB_URL}
         target="_blank"
         rel="noopener noreferrer"
-        title={t.words(sourceTitle())}
-        aria-label={t.words(sourceTitle())}
+        title={t('shell.source.title')}
+        aria-label={t('shell.source.title')}
       >
         <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />

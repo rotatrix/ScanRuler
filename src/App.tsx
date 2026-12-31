@@ -59,6 +59,7 @@ import { AgentDataWarning } from './ui/AgentDataWarning'
 import { ConnectorBar } from './ui/ConnectorBar'
 import { StatusStrip } from './ui/StatusStrip'
 import { BusyOverlay } from './ui/BusyOverlay'
+import { PreviewWelcome } from './ui/PreviewWelcome'
 import { ImprintModal } from './ui/Imprint'
 import { SettingsModal } from './ui/SettingsModal'
 import { UnitsModal } from './ui/UnitsModal'
@@ -2089,6 +2090,7 @@ function Workbench() {
       <UnitsModal />
       <AgentDataWarning />
       <ImprintModal />
+      {!only && <PreviewWelcome />}
     </div>
   )
 }

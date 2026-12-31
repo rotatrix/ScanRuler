@@ -4866,3 +4866,18 @@ button:disabled:has(> .spinner) {
   pointer-events: none; white-space: pre-wrap;
 }
 .openaxis-diagnostics[hidden] { display: none; }
+
+#rotatrix-preview {
+  width: min(27rem, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r);
+  color: var(--ink);
+  background: var(--panel);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+#rotatrix-preview::backdrop { background: rgb(0 0 0 / 55%); }
+#rotatrix-preview h2 { margin: 0; }
+#rotatrix-preview p { margin: 1em 0; }
+#rotatrix-preview button { font: inherit; padding: .35rem .85rem; cursor: pointer; }

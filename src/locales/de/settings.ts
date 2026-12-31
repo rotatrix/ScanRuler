@@ -143,7 +143,7 @@ export default {
 
   // ---- Impressum und Datenschutzerklärung -----------------------------------
   'imprint.title': 'Impressum & Datenschutzerklärung',
-  'imprint.version': 'ScanRuler v{version} — nenn die Nummer, wenn du ein Problem meldest.',
+  'imprint.version': 'Rotatrix for ScanRuler v{version} — nenn die Nummer, wenn du ein Problem meldest.',
   'imprint.version.tool': '{name} v{version} — nenn die Nummer, wenn du ein Problem meldest.',
   'imprint.site': 'Dieses Werkzeug ist Teil von {site}. Es gelten das <imprint>Impressum</imprint> und die <privacy>Datenschutzerklärung</privacy> dieser Seite.',
   'imprint.site.local': 'Deine Dateien werden vollständig in deinem Browser verarbeitet und nie hochgeladen.',
@@ -156,8 +156,9 @@ export default {
   'imprint.odr': 'Plattform der EU zur Online-Streitbeilegung: <odr/>',
   'imprint.thirdParty': 'Software von Dritten',
   'imprint.privacy': 'Datenschutzerklärung',
-  'imprint.responsible': 'Verantwortlicher gem. Art. 4 Abs. 7 DSGVO: Stefan Hermann, Bahnhofstr. 2, 88145 Hergatz, Deutschland.',
-  'imprint.hosting': 'Diese Website wird bei Cloudflare gehostet (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). Wenn du diese Seite besuchst, kann Cloudflare deine IP-Adresse in Server-Logs verarbeiten, um die Seite auszuliefern und sie vor Angriffen zu schützen. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bereitstellung der Website). Siehe die <policy>Datenschutzerklärung von Cloudflare</policy>.',
+  'imprint.preview': 'Icebound Flame LLC stellt diese inoffizielle Vorschau von ScanRuler von Stefan Hermann (CNC Kitchen) bereit. <source>Quellcode der Vorschau</source>',
+  'imprint.sdk': 'Zur Navigation werden Kamera- und Szenendaten mit der lokalen Rotatrix-App ausgetauscht. Diese Vorschau nutzt das <source>OpenAxis SDK 1.1.0</source> unter der <license>GPLv3</license>. <notices>SDK-Hinweise</notices>',
+  'imprint.hosting': 'Die öffentliche Vorschau wird auf GitHub Pages gehostet. Siehe die <policy>Datenschutzerklärung von GitHub</policy>. Der Browser merkt sich, wenn du den Willkommensdialog schließt.',
   'imprint.local': 'Deine Scans, Referenzmodelle, eingepassten Elemente und alle daraus gewonnenen Messwerte werden vollständig in deinem Browser verarbeitet und nie hochgeladen. Damit ungespeicherte Arbeit einen geschlossenen oder abgestürzten Tab übersteht, wird eine Wiederherstellungskopie davon, einschließlich der Dateien, auf deinem Gerät im IndexedDB-Speicher deines Browsers abgelegt. Kopien, die geschlossene Tabs hinterlassen haben, werden dir angeboten, wenn du ScanRuler wieder öffnest, und gelöscht, wenn du sie verwirfst, nach 14 Tagen, sobald sich mehr als zehn angesammelt haben oder wenn du die Daten dieser Seite in deinem Browser löschst. Die einzige Ausnahme ist die optionale Agentenverbindung: Wenn du sie einschaltest und ihre Warnung annimmst, wird das, was der von dir verbundene KI-Agent liest, von diesem Agenten verarbeitet und — sofern sein Modell nicht auf deinem Computer läuft — vom Anbieter des Modells, zu dessen Bedingungen. ScanRuler selbst sendet nichts davon irgendwohin und ist an dieser Verarbeitung nicht beteiligt.',
   'imprint.storage': 'Neben dieser Wiederherstellungskopie speichert das Werkzeug deine Einstellungen auf deinem Gerät, im localStorage deines Browsers: Vorlieben wie das Navigationsschema, Farben, Einheiten, Export- und Einpassoptionen, die geführten Hinweise und den Beta-Schalter, und — falls du die Agentenverbindung nutzt — ihren Port und das Token, das sie mit dem Agentenserver koppelt; diese beiden auch im sessionStorage des Tabs, sodass jeder Tab seine eigene Kopplung behält. Es werden keine personenbezogenen Daten gespeichert.',
   'imprint.links': 'Ein Link, der eine Datei öffnet (eine Adresse mit <code>?open=</code> oder <code>/s/</code>), lässt deinen Browser diese Datei von dort abrufen, wohin der Link zeigt: bei <code>/s/</code> vom eigenen Dateispeicher dieser Seite bei Cloudflare, bei <code>?open=</code> von einem beliebigen Server, den der Link nennt — er kann jemand anderem gehören und sieht deine IP-Adresse wie jede Website.',

@@ -6,7 +6,11 @@ import type { Translation } from '../../i18n'
 export default {
   // ---- Die obere Leiste -------------------------------------------------------
   /** Unter dem Namen, in Großbuchstaben. */
-  'shell.brand.caption': 'CNC Kitchen · 3D-Scan-Analyse',
+  'shell.brand.caption': 'Inoffizielle OpenAxis-Vorschau',
+  'shell.preview.welcome': 'Mit dieser inoffiziellen Version von ScanRuler kannst du mit deinem Rotatrix-Controller durch einen Scan navigieren. Starte Rotatrix und öffne dann einen Scan.',
+  'shell.preview.permission': 'Erlaube dem Browser, sich mit Apps auf diesem Gerät zu verbinden, damit die Vorschau Rotatrix erreichen kann.',
+  'shell.preview.signature': '— David von Rotatrix',
+  'shell.preview.open': 'Vorschau öffnen',
   'shell.openaxis.diagnostics': 'OpenAxis-Diagnose',
   'shell.source.title': 'Quellcode (AGPL-3.0-only) auf GitHub',
   'shell.source.title.core': 'Quellcode des Open-Source-Kerns (AGPL-3.0-only) auf GitHub',

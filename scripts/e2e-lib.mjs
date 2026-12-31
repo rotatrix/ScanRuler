@@ -100,6 +100,7 @@ export async function launchApp({ width = 1500, height = 950, protocolTimeout, u
   // again" leaves it. A script that wants the question sets the preference
   // back on itself (e2e-import does).
   await page.evaluateOnNewDocument(() => {
+    try { localStorage.setItem('rotatrix.scanruler.preview.welcome.v1', 'seen') } catch { /* private mode */ }
     try { localStorage.setItem('scanruler.askstlunits', '0') } catch { /* private mode: the question is answered by hand */ }
     // Every workspace still in beta switched on, as Settings would: the
     // checks cover them too.

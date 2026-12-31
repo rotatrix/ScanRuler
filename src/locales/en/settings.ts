@@ -145,7 +145,7 @@ export default {
 
   // ---- Imprint and privacy policy -------------------------------------------
   'imprint.title': 'Imprint & Privacy Policy',
-  'imprint.version': 'ScanRuler v{version} — quote the number when reporting a problem.',
+  'imprint.version': 'Rotatrix for ScanRuler v{version} — quote the number when reporting a problem.',
   // The window in a build that is one tool on another site (app/focus.ts):
   // the tool by its own name, and the site's pages for the rest.
   'imprint.version.tool': '{name} v{version} — quote the number when reporting a problem.',
@@ -160,8 +160,9 @@ export default {
   'imprint.odr': 'EU Online Dispute Resolution platform: <odr/>',
   'imprint.thirdParty': 'Third-party software',
   'imprint.privacy': 'Privacy Policy (Datenschutzerklärung)',
-  'imprint.responsible': 'Responsible party (Verantwortlicher gem. Art. 4 Abs. 7 DSGVO): Stefan Hermann, Bahnhofstr. 2, 88145 Hergatz, Germany.',
-  'imprint.hosting': 'This website is hosted on Cloudflare (Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA). When you visit this site, Cloudflare may process your IP address in server logs to deliver the site and protect it against attacks. Legal basis: Art. 6(1)(f) DSGVO (legitimate interest in providing the website). See <policy>Cloudflare’s Privacy Policy</policy>.',
+  'imprint.preview': 'Icebound Flame LLC provides this unofficial preview of ScanRuler by Stefan Hermann (CNC Kitchen). <source>Preview source code</source>',
+  'imprint.sdk': 'Navigation exchanges camera and scene data with the local Rotatrix app. This preview uses <source>OpenAxis SDK 1.1.0</source> under <license>GPLv3</license>. <notices>SDK notices</notices>',
+  'imprint.hosting': 'GitHub Pages hosts the public preview. See the <policy>GitHub privacy statement</policy>. The browser remembers when you dismiss the welcome dialog.',
   'imprint.local': 'Your scans, reference models, fitted elements and every measurement made from them are processed entirely in your browser and are never uploaded. So that unsaved work survives a closed or crashed tab, a recovery copy of it, the files included, is kept on your device in your browser’s IndexedDB storage. Copies left by closed tabs are offered back when you open ScanRuler again, and are deleted when you discard them, after 14 days, once more than ten have built up, or when you clear this site’s data in your browser. The one exception is the optional agent connection: if you switch it on and accept its warning, what the AI agent you connected reads is processed by that agent and, unless its model runs on your computer, by the model’s provider, under that provider’s terms. ScanRuler itself sends none of this anywhere and has no part in that processing.',
   'imprint.storage': 'Besides that recovery copy, this tool stores your settings on your device, in your browser’s localStorage: preferences such as the navigation scheme, colours, units, export and fit options, the guided hints and the Beta switch, and, if you use the agent connection, its port and the token that pairs it with the agent server — those two also in the tab’s sessionStorage, so each tab keeps its own pairing. No personal data is stored.',
   'imprint.links': 'A link that opens a file (an address with <code>?open=</code> or <code>/s/</code>) makes your browser fetch that file from where the link points: for <code>/s/</code> this site’s own file store on Cloudflare, for <code>?open=</code> any server the link names, which may belong to someone else and sees your IP address as any website does.',

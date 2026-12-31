@@ -4,7 +4,11 @@
 export default {
   // ---- The top bar ----------------------------------------------------------
   /** Under the name, in capitals. */
-  'shell.brand.caption': 'CNC Kitchen · 3D scan analysis',
+  'shell.brand.caption': 'Unofficial OpenAxis preview',
+  'shell.preview.welcome': 'I put this unofficial build of ScanRuler together so you can try navigating a scan with your Rotatrix controller. Start Rotatrix, then open a scan to try it.',
+  'shell.preview.permission': 'Allow the browser’s request to connect to apps on this device so the preview can reach Rotatrix.',
+  'shell.preview.signature': '— David from Rotatrix',
+  'shell.preview.open': 'Open preview',
   'shell.openaxis.diagnostics': 'OpenAxis Diagnostics',
   'shell.source.title': 'Source code (AGPL-3.0-only) on GitHub',
   /** With plugins in use, which are not published there. */

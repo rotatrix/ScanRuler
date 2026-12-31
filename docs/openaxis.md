@@ -1,4 +1,4 @@
-# OpenAxis prototype
+# Rotatrix for ScanRuler
 
 This fork connects automatically to the local Rotatrix app at
 `ws://127.0.0.1:6607`. Load a scan in the main 3D viewport and use the
@@ -52,17 +52,27 @@ Check orbit/pan/zoom, native mouse input during a gesture, off-center pivots,
 marked-region selection, resize, load/replace, and restarting Rotatrix.
 Browser/physical-device acceptance remains necessary beyond automated tests.
 
-## Sharing a preview
+## Preview before pushing
 
-For a hosted pilot, pick a distinct fork name and hosting project, update the
-visible branding and source link, then publish the matching fork revision with
-its license notices. Build that revision using the steps above and serve
-`dist/` from a static HTTPS site. The checked-in Cloudflare Workers assets
-configuration is one option. Change its upstream project name before deploying.
-Test the hosted URL on another computer with local Rotatrix running, including
-browser local-network permission, connection, navigation, and reconnect. Once
-that passes, testers need only the URL and their local Rotatrix installation.
-For a loopback-only pilot, serve the same build locally on each tester's computer.
+Run `node scripts/e2e-openaxis.mjs` against a running dev server (set
+`APP_URL` if it is on a different port from 5173). To test the Pages build
+locally on Windows, run these commands in PowerShell.
+
+```powershell
+$env:SCANRULER_BASE = '/ScanRuler/'
+npm run build
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open <http://127.0.0.1:4173/ScanRuler/>. Check the welcome, load a scan,
+switch projection and open the SDK notices. In a second terminal, set
+`APP_URL` to this address and `PRODUCTION=1` to run the browser smoke
+without its development-only checks. Remove `SCANRULER_BASE` from the
+build shell before running a root build or the full upstream browser suite.
+
+Publishing uses the Pages workflow on `rotatrix-preview` in
+`rotatrix/ScanRuler`. Work branches can be tested locally without deployment.
+The hosted site may ask for permission to connect to local apps.
 
 ## Licenses
 
@@ -75,4 +85,3 @@ SDK source: https://github.com/rotatrix/openaxis/tree/ts/v1.1.0
 
 This prototype's SDK dependency is a fork-specific exception to upstream's
 dependency policy, not an upstream-approved commercial licensing arrangement.
-Distribution and CI packaging are not established by this local prototype.

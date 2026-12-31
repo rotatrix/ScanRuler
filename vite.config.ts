@@ -43,6 +43,7 @@ const { version } = JSON.parse(readFileSync(new URL('./package.json', import.met
 }
 
 export default defineConfig({
+  base: process.env.SCANRULER_BASE || '/',
   plugins: [react()],
   define: {
     __APP_VERSION__: JSON.stringify(version),
